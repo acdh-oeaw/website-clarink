@@ -13,7 +13,6 @@ import {
 	createHeadingIdsPlugin,
 	createIframeTitlesPlugin,
 	createImageImportsPlugin,
-	createSyntaxHighlighterPlugin,
 	createTableOfContentsPlugin,
 } from "@/lib/content/mdx/rehype-plugins";
 import {
@@ -42,7 +41,6 @@ function createProjectsCollection<TLocale extends IntlLocale>(locale: TLocale) {
 			createHeadingIdsPlugin(),
 			createTableOfContentsPlugin(),
 			createIframeTitlesPlugin(["Embed"]),
-			createSyntaxHighlighterPlugin(),
 			createImageImportsPlugin(["Figure", "ImageLink"], publicPath),
 		],
 	};

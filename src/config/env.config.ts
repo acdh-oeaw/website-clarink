@@ -1,18 +1,18 @@
-/* eslint-disable no-restricted-syntax */
+/* oxlint-disable no-restricted-properties */
 
-import { addTrailingSlash, err, isErr, ok, removeTrailingSlash } from "@acdh-oeaw/lib";
+import { addTrailingSlash, removeTrailingSlash } from "@acdh-oeaw/lib";
 import { createEnv, ValidationError } from "@acdh-oeaw/validate-env/astro";
 import * as v from "valibot";
 
 const environment =
-	// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+	// oxlint-disable-next-line typescript/no-unnecessary-condition
 	import.meta.env === undefined
 		? { ...process.env }
 		: import.meta.env.SSR
 			? Object.assign({}, process.env, import.meta.env)
-			: import.meta.env;
+			: { ...import.meta.env };
 
-const result = createEnv({
+export const env = createEnv({
 	schemas: {
 		system(environment) {
 			const schema = v.object({
@@ -22,30 +22,16 @@ const result = createEnv({
 			const result = v.safeParse(schema, environment);
 
 			if (!result.success) {
-				return err(
-					new ValidationError(
-						`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
-					),
+				throw new ValidationError(
+					`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
 				);
 			}
 
-			return ok(result.output);
+			return result.output;
 		},
 		private(environment) {
 			const schema = v.object({
 				CI: v.optional(v.pipe(v.unknown(), v.transform(Boolean), v.boolean())),
-				EMAIL_ADDRESS: v.pipe(v.string(), v.email()),
-				EMAIL_SERVICE_API_BASE_URL: v.optional(v.pipe(v.string(), v.url())),
-				EMAIL_SMTP_PASSWORD: v.optional(v.pipe(v.string(), v.nonEmpty())),
-				EMAIL_SMTP_PORT: v.pipe(
-					v.string(),
-					v.transform(Number),
-					v.number(),
-					v.integer(),
-					v.minValue(1),
-				),
-				EMAIL_SMTP_SERVER: v.pipe(v.string(), v.nonEmpty()),
-				EMAIL_SMTP_USERNAME: v.optional(v.pipe(v.string(), v.nonEmpty())),
 				KEYSTATIC_GITHUB_CLIENT_ID: v.optional(v.pipe(v.string(), v.nonEmpty())),
 				KEYSTATIC_GITHUB_CLIENT_SECRET: v.optional(v.pipe(v.string(), v.nonEmpty())),
 				KEYSTATIC_SECRET: v.optional(v.pipe(v.string(), v.nonEmpty())),
@@ -54,14 +40,12 @@ const result = createEnv({
 			const result = v.safeParse(schema, environment);
 
 			if (!result.success) {
-				return err(
-					new ValidationError(
-						`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
-					),
+				throw new ValidationError(
+					`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
 				);
 			}
 
-			return ok(result.output);
+			return result.output;
 		},
 		public(environment) {
 			const schema = v.object({
@@ -96,14 +80,12 @@ const result = createEnv({
 			const result = v.safeParse(schema, environment);
 
 			if (!result.success) {
-				return err(
-					new ValidationError(
-						`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
-					),
+				throw new ValidationError(
+					`Invalid or missing environment variables.\n${v.summarize(result.issues)}`,
 				);
 			}
 
-			return ok(result.output);
+			return result.output;
 		},
 	},
 	environment,
@@ -112,10 +94,3 @@ const result = createEnv({
 		environment.ENV_VALIDATION,
 	),
 });
-
-if (isErr(result)) {
-	delete result.error.stack;
-	throw result.error;
-}
-
-export const env = result.value;

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://lefthook.dev/schema.json",
+	"glob_matcher": "doublestar",
+	"pre-commit": {
+		"piped": true,
+		"jobs": [
+			{
+				"name": "oxlint",
+				"glob": "**/*.{astro,cjs,cts,js,jsx,mjs,mts,svelte,ts,tsx}",
+				"run": "pnpm exec oxlint --fix --no-error-on-unmatched-pattern -- {staged_files}",
+				"stage_fixed": true
+			},
+			{
+				"name": "stylelint",
+				"glob": "**/*.{astro,css}",
+				"run": "pnpm exec stylelint --cache --fix -- {staged_files}",
+				"stage_fixed": true
+			},
+			{
+				"name": "oxfmt",
+				"run": "pnpm exec oxfmt --write --no-error-on-unmatched-pattern -- {staged_files}",
+				"stage_fixed": true
+			}
+		]
+	}
+}

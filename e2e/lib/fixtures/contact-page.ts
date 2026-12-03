@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
+/* oxlint-disable typescript/explicit-module-boundary-types */
 
 import type { Locator, Page } from "@playwright/test";
 
@@ -20,13 +20,6 @@ export class ContactPage {
 	readonly mainContent: Locator;
 	readonly title: Locator;
 	readonly skipLink: Locator;
-	readonly form: {
-		email: Locator;
-		message: Locator;
-		name: Locator;
-		subject: Locator;
-		submit: Locator;
-	};
 
 	constructor(page: Page, locale = defaultLocale, i18n: I18n) {
 		this.page = page;
@@ -36,14 +29,6 @@ export class ContactPage {
 		this.mainContent = page.getByRole("main");
 		this.title = page.getByRole("heading", { level: 1 });
 		this.skipLink = page.getByRole("link", { name: i18n.t("DefaultLayout.skip-link") });
-
-		this.form = {
-			email: page.getByRole("textbox", { name: i18n.t("ContactPage.form.email") }),
-			message: page.getByRole("textbox", { name: i18n.t("ContactPage.form.message") }),
-			name: page.getByRole("textbox", { name: i18n.t("ContactPage.form.name") }),
-			subject: page.getByRole("textbox", { name: i18n.t("ContactPage.form.subject") }),
-			submit: page.getByRole("button", { name: i18n.t("ContactPage.form.submit") }),
-		};
 	}
 
 	goto() {

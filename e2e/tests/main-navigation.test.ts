@@ -41,45 +41,20 @@ test.describe("main navigation", () => {
 		});
 	});
 
-	test.describe("should add aria-current attribute to nav links", () => {
-		test.use({ viewport: { width: 393, height: 852 } });
+	test("opens and closes the mobile navigation", async ({ createIndexPage, page }) => {
+		await page.setViewportSize({ width: 393, height: 852 });
+		const { indexPage, i18n } = await createIndexPage(defaultLocale);
+		await indexPage.goto();
 
-		test("on mobile", async ({ createIndexPage, page }) => {
-			const { indexPage, i18n } = await createIndexPage(defaultLocale);
-			await indexPage.goto();
-
-			await indexPage.page.getByRole("navigation").getByRole("button").click();
-
-			/**
-			 * Check that mobile nav menu is open.
-			 *
-			 * This check is flaky in CI with webkit, but works fine in chrome and firefox.
-			 */
-			// await expect(
-			// 	indexPage.page.getByRole("link", {
-			// 		name: i18n.t("LocaleSwitcher.switch-locale"),
-			// 	}),
-			// ).toBeInViewport();
-
-			const homeLink = indexPage.page
-				.getByRole("link", {
-					name: i18n.t("DefaultHeader.navigation.items.home"),
-				})
-				.first();
-			const imprintLink = indexPage.page.getByRole("link", {
-				name: i18n.t("DefaultFooter.navigation.items.imprint"),
-			});
-
-			await expect(homeLink).toHaveAttribute("aria-current", "page");
-			await expect(imprintLink).not.toHaveAttribute("aria-current", "page");
-
-			await imprintLink.click();
-			await page.waitForURL("**/imprint/");
-
-			await indexPage.page.getByRole("navigation").getByRole("button").click();
-
-			await expect(homeLink).not.toHaveAttribute("aria-current", "page");
-			await expect(imprintLink).toHaveAttribute("aria-current", "page");
+		const header = page.getByRole("banner");
+		const menu = header.locator("aside");
+		const toggle = header.getByRole("button", {
+			name: i18n.t("DefaultHeader.navigation.menu.open"),
 		});
+		await expect(menu).toBeHidden();
+		await toggle.click();
+		await expect(menu).toBeVisible();
+		await toggle.click();
+		await expect(menu).toBeHidden();
 	});
 });

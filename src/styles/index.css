@@ -10,9 +10,6 @@
 	}
 }
 
-@custom-variant light (&:where([data-ui-color-scheme="light"], [data-ui-color-scheme="light"] *, .kui-theme.kui-scheme--light, .kui-theme.kui-scheme--light *));
-@custom-variant dark (&:where([data-ui-color-scheme="dark"], [data-ui-color-scheme="dark"] *, .kui-theme.kui-scheme--dark, .kui-theme.kui-scheme--dark *));
-
 @theme {
 	--breakpoint-xs: 30rem;
 	--breakpoint-sm: 40rem;
@@ -64,8 +61,7 @@
 }
 
 @layer base {
-	:root,
-	[data-ui-color-scheme="light"] {
+	:root {
 		--_color-background-base: var(--color-neutral-50);
 		--_color-background-inverse: var(--color-neutral-800);
 		--_color-text-strong: var(--color-neutral-950);
@@ -80,23 +76,6 @@
 		--_color-focus-outline: var(--color-neutral-950);
 
 		color-scheme: light;
-	}
-
-	[data-ui-color-scheme="dark"] {
-		--_color-background-base: var(--color-neutral-900);
-		--_color-background-inverse: var(--color-neutral-50);
-		--_color-text-strong: var(--color-neutral-0);
-		--_color-text-weak: var(--color-neutral-400);
-		--_color-text-inverse-strong: var(--color-neutral-800);
-		--_color-text-inverse-weak: var(--color-neutral-500);
-		--_color-text-negative: var(--color-red-400);
-		--_color-text-positive: var(--color-green-400);
-		--_color-stroke-strong: var(--color-neutral-600);
-		--_color-stroke-weak: var(--color-neutral-800);
-		--_color-icon-neutral: var(--color-neutral-500);
-		--_color-focus-outline: var(--color-neutral-0);
-
-		color-scheme: dark;
 	}
 }
 
@@ -124,8 +103,8 @@
 		background-color: var(--color-background-base);
 		color: var(--color-text-strong);
 		font-family: var(--font-body);
-		overflow-wrap: break-word;
 		font-synthesis: none;
+		overflow-wrap: break-word;
 		text-rendering: optimizeLegibility;
 		-moz-osx-font-smoothing: grayscale;
 		-webkit-font-smoothing: antialiased;
@@ -178,10 +157,10 @@
 		*,
 		*::after,
 		*::before {
+			scroll-behavior: auto !important;
 			transition-duration: 0.01ms !important;
 			animation-duration: 0.01ms !important;
 			animation-iteration-count: 1 !important;
-			scroll-behavior: auto !important;
 		}
 	}
 
@@ -246,8 +225,7 @@
 /* stylelint-disable number-max-precision */
 
 @layer base {
-	:root,
-	[data-ui-color-scheme="light"] {
+	:root {
 		--richtext-body: var(--color-neutral-700);
 		--richtext-headings: var(--color-neutral-900);
 		--richtext-lead: var(--color-neutral-600);
@@ -266,37 +244,6 @@
 		--richtext-pre-bg: var(--color-neutral-800);
 		--richtext-th-borders: var(--color-neutral-300);
 		--richtext-td-borders: var(--color-neutral-200);
-	}
-
-	[data-ui-color-scheme="dark"] {
-		--richtext-body: var(--color-neutral-300);
-		--richtext-headings: var(--color-white);
-		--richtext-lead: var(--color-neutral-400);
-		--richtext-links: var(--color-white);
-		--richtext-bold: var(--color-white);
-		--richtext-counters: var(--color-neutral-400);
-		--richtext-bullets: var(--color-neutral-600);
-		--richtext-hr: var(--color-neutral-700);
-		--richtext-quotes: var(--color-neutral-100);
-		--richtext-quote-borders: var(--color-neutral-700);
-		--richtext-captions: var(--color-neutral-400);
-		--richtext-kbd: var(--color-white);
-		--richtext-kbd-shadows: var(--color-white);
-		--richtext-code: var(--color-white);
-		--richtext-pre-code: var(--color-neutral-300);
-		--richtext-pre-bg: oklch(0% 0 0deg / 50%);
-		--richtext-th-borders: var(--color-neutral-600);
-		--richtext-td-borders: var(--color-neutral-700);
-	}
-
-	/** @see https://shiki.matsu.io/guide/dual-themes#class-based-dark-mode */
-	[data-ui-color-scheme="dark"] .shiki,
-	[data-ui-color-scheme="dark"] .shiki span {
-		background-color: var(--shiki-dark-bg) !important;
-		color: var(--shiki-dark) !important;
-		font-weight: var(--shiki-dark-font-weight) !important;
-		font-style: var(--shiki-dark-font-style) !important;
-		text-decoration: var(--shiki-dark-text-decoration) !important;
 	}
 }
 
@@ -504,10 +451,10 @@
 		&:where(kbd) {
 			padding: 0.1875em 0.375em;
 			border-radius: 0.3125rem;
-			color: var(--richtext-kbd);
 			box-shadow:
 				0 0 0 1px --alpha(var(--richtext-kbd-shadows) / 10%),
 				0 3px 0 --alpha(var(--richtext-kbd-shadows) / 10%);
+			color: var(--richtext-kbd);
 			font-weight: 500;
 			font-size: 0.875em;
 			font-family: inherit;

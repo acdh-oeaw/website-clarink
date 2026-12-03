@@ -56,48 +56,46 @@ const text = labels[locale];
 					<h1>{text.title}</h1>
 				</div>
 
-				{
-					items.length > 0 ? (
-						<ul class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2" role="list">
-							{items.map((item) => {
-								return (
-									<li>
-										<article class="h-full">
-											<Link
-												class="group grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-md border border-stroke-weak no-underline shadow-sm focus-outline transition hover:border-stroke-strong hover:shadow-md"
-												href={`/tools/${item.id}`}
-											>
-												{item.metadata.image != null ? (
-													<div class="overflow-hidden border-b border-stroke-weak">
-														<Image
-															alt=""
-															class="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-															loading="lazy"
-															src={item.metadata.image}
-														/>
-													</div>
-												) : (
-													<div class="aspect-video border-b border-stroke-weak" />
-												)}
-												<div class="grid content-start gap-3 p-5">
-													<h2 class="font-heading text-xl font-bold text-text-strong">
-														{item.metadata.title}
-													</h2>
-													<p class="text-sm leading-6">{item.metadata.lead}</p>
-													<span class="mt-2 text-sm font-semibold text-text-strong underline underline-offset-4">
-														{text.readMore}
-													</span>
+				{items.length > 0 ? (
+					<ul class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2" role="list">
+						{items.map((item) => {
+							return (
+								<li>
+									<article class="h-full">
+										<Link
+											class="group grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-md border border-stroke-weak no-underline shadow-sm focus-outline transition hover:border-stroke-strong hover:shadow-md"
+											href={`/tools/${item.id}`}
+										>
+											{item.metadata.image != null ? (
+												<div class="overflow-hidden border-b border-stroke-weak">
+													<Image
+														alt=""
+														class="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+														loading="lazy"
+														src={item.metadata.image}
+													/>
 												</div>
-											</Link>
-										</article>
-									</li>
-								);
-							})}
-						</ul>
-					) : (
-						<p class="mt-6">{text.empty}</p>
-					)
-				}
+											) : (
+												<div class="aspect-video border-b border-stroke-weak" />
+											)}
+											<div class="grid content-start gap-3 p-5">
+												<h2 class="font-heading text-xl font-bold text-text-strong">
+													{item.metadata.title}
+												</h2>
+												<p class="text-sm leading-6">{item.metadata.lead}</p>
+												<span class="mt-2 text-sm font-semibold text-text-strong underline underline-offset-4">
+													{text.readMore}
+												</span>
+											</div>
+										</Link>
+									</article>
+								</li>
+							);
+						})}
+					</ul>
+				) : (
+					<p class="mt-6">{text.empty}</p>
+				)}
 			</section>
 		</DefaultLayout>
 	</DocumentBody>

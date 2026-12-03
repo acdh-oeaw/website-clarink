@@ -1,9 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* oxlint-disable typescript/no-unsafe-assignment */
 
 import Embed from "@/components/content/embed.astro";
 import Figure from "@/components/content/figure.astro";
-import Grid from "@/components/content/grid.astro";
 import GridItem from "@/components/content/grid-item.astro";
+import Grid from "@/components/content/grid.astro";
 import ImageLink from "@/components/content/image-link.astro";
 import Image from "@/components/content/img.astro";
 import ContentLink from "@/components/content/link.astro";

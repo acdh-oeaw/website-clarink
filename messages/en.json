@@ -4,32 +4,6 @@
 		"footnotes": "Footnotes",
 		"tableOfContents": "Table of contents"
 	},
-	"ColorSchemeSwitcher": {
-		"color-schemes": {
-			"dark": "Dark",
-			"light": "Light",
-			"system": "System"
-		},
-		"change": "Change color scheme"
-	},
-	"ContactPage": {
-		"form": {
-			"email": "Email address",
-			"message": "Message",
-			"name": "Name",
-			"status": {
-				"invalid-input": "Invalid input.",
-				"success": "Successfully sent message.",
-				"unknown-error": "Could not send message."
-			},
-			"subject": "Subject",
-			"submit": "Send"
-		},
-		"meta": {
-			"title": "Contact"
-		},
-		"title": "Contact"
-	},
 	"DefaultFooter": {
 		"navigation": {
 			"items": {

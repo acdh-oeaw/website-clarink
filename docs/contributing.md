@@ -22,12 +22,6 @@ cp .env.local.example .env.local
 
 | environment variable                | required | default    | description                    |
 | ----------------------------------- | -------- | ---------- | ------------------------------ |
-| EMAIL_ADDRESS                       | true     |            | contact email address          |
-| EMAIL_SERVICE_API_BASE_URL          | false    |            | development email service api  |
-| EMAIL_SMTP_PASSWORD                 | false    |            |                                |
-| EMAIL_SMTP_PORT                     | true     |            | email server port              |
-| EMAIL_SMTP_SERVER                   | true     |            | email server hostname          |
-| EMAIL_SMTP_USERNAME                 | false    |            |                                |
 | KEYSTATIC_GITHUB_CLIENT_ID          | false    |            | github oauth2 client id        |
 | KEYSTATIC_GITHUB_CLIENT_SECRET      | false    |            | github oauth2 client secret    |
 | KEYSTATIC_SECRET                    | false    |            |                                |
@@ -69,18 +63,12 @@ pnpm run dev
 
 ## e2e tests
 
-generate a production build and run end-to-end tests with:
+install the test browsers, generate a production build, and run end-to-end tests locally with:
 
 ```bash
+pnpm run test:e2e:install
 pnpm run build
 pnpm run test:e2e
-```
-
-visual snapshot tests should be run in the template's devcontainer - or a comparable debian bookworm
-based linux environment -, and can be updated with:
-
-```bash
-pnpm run test:e2e:update-snapshots
 ```
 
 ## content processing pipeline

@@ -27,6 +27,6 @@ function getPreferredLocale(): IntlLocale {
 const locale = getPreferredLocale();
 */
 const locale = "en-GB";
-// eslint-disable-next-line unicorn/prefer-module
+// oxlint-disable-next-line unicorn/prefer-module
 return Astro.redirect(withBasePath(`/${localeToPrefix[locale]}`), 307);
 ---

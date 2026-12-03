@@ -7,31 +7,30 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
+import { defineConfig, fontProviders } from "astro/config";
 import { loadEnv } from "vite";
 
 import { defaultLocale } from "./src/lib/i18n/locales";
 import { localeToPrefix } from "./src/lib/i18n/routing";
 
-// eslint-disable-next-line no-restricted-syntax
+// oxlint-disable-next-line no-restricted-properties
 const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
+const publicUrl = env.PUBLIC_APP_BASE_URL ? new URL(env.PUBLIC_APP_BASE_URL) : undefined;
 
 export default defineConfig({
 	adapter: node({
 		mode: "standalone",
 	}),
 	base: env.PUBLIC_APP_BASE_PATH,
-	experimental: {
-		fonts: [
-			{
-				provider: fontProviders.google(),
-				name: "Inter",
-				cssVariable: "--_font-body",
-				weights: ["100 900"],
-			},
-		],
-	},
+	fonts: [
+		{
+			provider: fontProviders.google(),
+			name: "Inter",
+			cssVariable: "--_font-body",
+			weights: ["100 900"],
+		},
+	],
 	integrations: [
 		icon({
 			iconDir: "./src/assets/icons",
@@ -40,13 +39,13 @@ export default defineConfig({
 				lucide: [
 					"chevron-down",
 					"globe",
-					"laptop",
+
 					"mail",
 					"menu",
-					"moon",
+
 					"rss",
 					"search",
-					"sun",
+
 					"x",
 				],
 				simpleIcons: ["bluesky", "instagram", "linkedin", "mastodon", "twitter", "youtube"],
@@ -80,6 +79,17 @@ export default defineConfig({
 			},
 		}),
 	],
+	security: {
+		allowedDomains: publicUrl
+			? [
+					{
+						hostname: publicUrl.hostname,
+						protocol: publicUrl.protocol.slice(0, -1),
+						port: publicUrl.port || undefined,
+					},
+				]
+			: [],
+	},
 	server: {
 		/** Required by `keystatic`. */
 		host: "127.0.0.1",

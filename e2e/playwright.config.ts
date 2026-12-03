@@ -1,19 +1,17 @@
-/* eslint-disable no-restricted-syntax */
+/* oxlint-disable no-restricted-properties */
 
-import { join } from "node:path";
+import * as fs from "node:fs";
+import { loadEnvFile } from "node:process";
 
 import { isNonEmptyString } from "@acdh-oeaw/lib";
 import { defineConfig, devices, type PlaywrightTestConfig } from "@playwright/test";
-import { config as dotenv } from "dotenv";
-import { expand } from "dotenv-expand";
 import isCI from "is-in-ci";
 
-/**
- * Reading `.env` files here instead of using `dotenv-cli` so environment variables are
- * available to the vs code plugin as well.
- */
+// Load the highest-priority file first so the Playwright VS Code extension gets the same environment.
 for (const envFilePath of [".env.test.local", ".env.local", ".env.test", ".env"]) {
-	expand(dotenv({ path: join(process.cwd(), envFilePath), quiet: true }));
+	if (fs.existsSync(envFilePath)) {
+		loadEnvFile(envFilePath);
+	}
 }
 
 function getConfig():
@@ -47,7 +45,6 @@ const config = getConfig();
 
 export default defineConfig({
 	testDir: "../e2e",
-	snapshotDir: "../e2e/snapshots",
 	fullyParallel: true,
 	forbidOnly: isCI,
 	retries: isCI ? 2 : 0,
@@ -72,24 +69,6 @@ export default defineConfig({
 			name: "webkit",
 			use: { ...devices["Desktop Safari"] },
 		},
-		/** Test against mobile viewports. */
-		// {
-		//     name: "Mobile Chrome",
-		//     use: { ...devices["Pixel 5"] },
-		// },
-		// {
-		//     name: "Mobile Safari",
-		//     use: { ...devices["iPhone 12"] },
-		// },
-		/** Test against branded browsers. */
-		// {
-		//     name: "Microsoft Edge",
-		//     use: { ...devices["Desktop Edge"], channel: "msedge" },
-		// },
-		// {
-		//     name: "Google Chrome",
-		//     use: { ...devices["Desktop Chrome"], channel: "chrome" },
-		// },
 	],
 	webServer: config.webServer,
 });

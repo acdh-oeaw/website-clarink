@@ -1,0 +1,23 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"astro": true,
+	"ignorePatterns": [
+		"pnpm-lock.yaml",
+		"pnpm-workspace.yaml",
+		"*.mdx",
+		"/content",
+		"/public",
+		"/e2e/snapshots"
+	],
+	"printWidth": 100,
+	"sortImports": {
+		"internalPattern": ["~/", "@/", "@content/", "#"]
+	},
+	"sortPackageJson": false,
+	"sortTailwindcss": {
+		"functions": ["cn", "styles"],
+		"stylesheet": "./src/styles/index.css"
+	},
+	"svelte": true,
+	"useTabs": true
+}

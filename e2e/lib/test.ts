@@ -5,17 +5,15 @@ import { env } from "@/config/env.config";
 import { defaultLocale, type IntlLocale } from "@/lib/i18n/locales";
 import { type AccessibilityScanner, createAccessibilityScanner } from "~/e2e/lib/fixtures/a11y";
 import { ContactPage } from "~/e2e/lib/fixtures/contact-page";
-import { createEmailService, type EmailService } from "~/e2e/lib/fixtures/email-service";
 import { createI18n, type I18n, type WithI18n } from "~/e2e/lib/fixtures/i18n";
 import { ImprintPage } from "~/e2e/lib/fixtures/imprint-page";
 import { IndexPage } from "~/e2e/lib/fixtures/index-page";
 
 interface Fixtures {
-	// eslint-disable-next-line @typescript-eslint/no-invalid-void-type
+	// oxlint-disable-next-line typescript/no-invalid-void-type
 	beforeEachTest: void;
 
 	createAccessibilityScanner: () => Promise<AccessibilityScanner>;
-	createEmailService: () => EmailService;
 	createI18n: (locale: IntlLocale) => Promise<I18n>;
 	createContactPage: (locale: IntlLocale) => Promise<WithI18n<{ contactPage: ContactPage }>>;
 	createImprintPage: (locale: IntlLocale) => Promise<WithI18n<{ imprintPage: ImprintPage }>>;
@@ -57,12 +55,6 @@ export const test = base.extend<Fixtures>({
 	async createAccessibilityScanner({ page }, use) {
 		await use(() => {
 			return createAccessibilityScanner(page);
-		});
-	},
-
-	async createEmailService({ request }, use) {
-		await use(() => {
-			return createEmailService(request);
 		});
 	},
 

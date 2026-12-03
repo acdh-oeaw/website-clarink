@@ -8,7 +8,7 @@ import { createClient as createToolsClient } from "@/lib/content/client/tools";
 import type { Client } from "@/lib/content/types";
 import type { IntlLanguage } from "@/lib/i18n/locales";
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+// oxlint-disable-next-line typescript/explicit-module-boundary-types
 export async function createClient(locale: IntlLanguage) {
 	try {
 		const [pages, projects, tools, indexPage, navigation] = await Promise.all([

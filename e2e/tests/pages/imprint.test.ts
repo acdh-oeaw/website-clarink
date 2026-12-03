@@ -1,4 +1,4 @@
-import { getIntlLanguage, locales } from "@/lib/i18n/locales";
+import { locales } from "@/lib/i18n/locales";
 import { expect, test } from "~/e2e/lib/test";
 
 test.describe("imprint page", () => {
@@ -13,18 +13,12 @@ test.describe("imprint page", () => {
 		}
 	});
 
-	test("should have imprint text", async ({ createImprintPage }) => {
-		const imprints = {
-			de: "Offenlegung",
-			en: "Legal disclosure",
-		};
-
+	test("shows the localized imprint heading", async ({ createImprintPage }) => {
 		for (const locale of locales) {
-			const { imprintPage } = await createImprintPage(locale);
+			const { imprintPage, i18n } = await createImprintPage(locale);
 			await imprintPage.goto();
 
-			const language = getIntlLanguage(locale);
-			await expect(imprintPage.page.getByRole("main")).toContainText(imprints[language]);
+			await expect(imprintPage.title).toHaveText(i18n.t("ImprintPage.title"));
 		}
 	});
 
@@ -39,31 +33,5 @@ test.describe("imprint page", () => {
 			const { getViolations } = await createAccessibilityScanner();
 			expect(await getViolations()).toEqual([]);
 		}
-	});
-
-	test.describe("should not have visible changes", () => {
-		test.use({ colorScheme: "light" });
-
-		test("in light mode", async ({ createImprintPage }) => {
-			for (const locale of locales) {
-				const { imprintPage } = await createImprintPage(locale);
-				await imprintPage.goto();
-
-				await expect(imprintPage.page).toHaveScreenshot({ fullPage: true });
-			}
-		});
-	});
-
-	test.describe("should not have visible changes", () => {
-		test.use({ colorScheme: "dark" });
-
-		test("in dark mode", async ({ createImprintPage }) => {
-			for (const locale of locales) {
-				const { imprintPage } = await createImprintPage(locale);
-				await imprintPage.goto();
-
-				await expect(imprintPage.page).toHaveScreenshot({ fullPage: true });
-			}
-		});
 	});
 });

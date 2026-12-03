@@ -1,17 +1,16 @@
 {
 	"name": "Astro",
-	"image": "ghcr.io/acdh-oeaw/devcontainer-frontend:24",
+	"image": "ghcr.io/acdh-oeaw/devcontainer-frontend:26",
 	"runArgs": ["--add-host=host.docker.internal:host-gateway"],
 	"customizations": {
 		"vscode": {
 			"extensions": [
+				"antfu.x18n",
 				"astro-build.astro-vscode",
 				"bradlc.vscode-tailwindcss",
-				"dbaeumer.vscode-eslint",
 				"editorconfig.editorconfig",
-				"esbenp.prettier-vscode",
+				"oxc.oxc-vscode",
 				"github.vscode-github-actions",
-				"lokalise.i18n-ally",
 				"mikestead.dotenv",
 				"ms-playwright.playwright",
 				"stylelint.vscode-stylelint",

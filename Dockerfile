@@ -27,7 +27,7 @@ COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 ENV CI=true
 
 RUN pnpm fetch --prod
-RUN pnpm install --frozen-lockfile --ignore-scripts --offline --prod
+RUN pnpm install --frozen-lockfile --ignore-scripts --offline --prod --no-runtime
 
 # build
 FROM base AS build
@@ -55,7 +55,7 @@ ARG PUBLIC_KEYSTATIC_MODE
 # disable validation for runtime environment variables
 ENV ENV_VALIDATION=public
 
-RUN pnpm install --frozen-lockfile --prefer-offline
+RUN pnpm install --frozen-lockfile --prefer-offline --no-runtime
 
 ENV NODE_ENV=production
 

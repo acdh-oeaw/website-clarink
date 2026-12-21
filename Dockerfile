@@ -25,6 +25,8 @@ COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # COPY --chown=node:node ./patches ./patches
 
 ENV CI=true
+# Node.js is provided by the base image.
+ENV PNPM_CONFIG_RUNTIME=false
 
 RUN pnpm fetch --prod
 RUN pnpm install --frozen-lockfile --ignore-scripts --offline --prod
